@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sana meydan okundu! – Bulmaca Kutusu</title>
+<meta name="description" content="Aynı bulmaca, tek hedef: arkadaşını geç. Same puzzle, one goal: beat your friend.">
+<meta property="og:title" content="Sana meydan okundu!">
+<meta property="og:description" content="Aynı bulmaca seni bekliyor. Geçebilir misin?">
+<meta property="og:image" content="https://duyguerogluu.github.io/meydan/icon.png">
+<meta name="robots" content="noindex">
+<style>
+  body { margin: 0; background: #F6F1E7; color: #2B2A33; font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 360px; margin: 0 auto; padding: 48px 24px; text-align: center; }
+  img { border-radius: 22px; }
+  h1 { font-size: 30px; line-height: 1.2; letter-spacing: -0.5px; margin: 16px 0 4px; overflow-wrap: anywhere; }
+  .game { color: #6F6A5E; margin: 0; }
+  .target { border: 1.5px solid #2B2A33; border-radius: 18px; background: #FFFEFA; padding: 14px; margin: 20px 0; font-size: 14px; font-weight: 600; }
+  .target b { display: block; font-size: 44px; line-height: 1.15; }
+  .btn { display: block; box-sizing: border-box; width: 100%; padding: 15px; margin-top: 10px; border: 1.5px solid #2B2A33; border-radius: 14px; color: #2B2A33; font-weight: 700; text-decoration: none; }
+  .ink { background: #2B2A33; color: #fff; }
+  .note { font-size: 14px; color: #6F6A5E; margin-top: 18px; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.png" alt="" width="96" height="96">
+  <h1 id="title">Sana meydan okundu!</h1>
+  <p class="game" id="game">Bulmaca Kutusu</p>
+  <div class="target" id="target" hidden><span id="label">Geçmen gereken</span><b id="value"></b></div>
+  <a class="btn ink" id="store" href="https://apps.apple.com/app/id6846795262">App Store'dan ücretsiz indir</a>
+  <a class="btn" id="open" hidden>Oyun yüklü, meydan okumayı aç</a>
+  <p class="note" id="note">Oyunu yükledikten sonra bu sayfaya dönüp meydan okumayı aç. Oyun şimdilik sadece iPhone'da.</p>
+</main>
+<script>
+  var tr = /^tr/i.test(navigator.language || 'tr');
+  var put = function (id, text) { document.getElementById(id).textContent = text; };
+  if (!tr) {
+    document.documentElement.lang = 'en';
+    document.title = "You've been challenged! – Bulmaca Kutusu";
+    put('title', "You've been challenged!");
+    put('label', 'Beat this');
+    put('store', 'Get it free on the App Store');
+    put('open', 'I have the game, open the challenge');
+    put('note', 'After installing the game, come back to this page and open the challenge. iPhone only for now.');
+  }
+  var by = (new URLSearchParams(location.search).get('n') || '').replace(/\s+/g, ' ').trim();
+  by = Array.from(by).slice(0, 20).join('');
+  // same format as src/dareLink.ts in the app
+  var code = new URLSearchParams(location.search).get('k') || '';
+  var m = /^1\.([a-z]+)\.(?:[emh]\.[0-9a-z]{1,7}|d\.\d{4}-\d{1,2}-\d{1,2}\.\d{1,3})\.(\d{1,7})$/.exec(code);
+  var names = { parsel: 'Parsel', rota: 'Rota', bahce: 'Bahçe', katla: 'Katla', yolver: 'Yol Ver', cark: 'Çark', sudoku: 'Sudoku' };
+  if (m && names[m[1]]) {
+    var v = Number(m[2]);
+    if (by) put('title', tr ? by + ' sana meydan okudu!' : by + ' challenged you!');
+    put('game', names[m[1]] + ' · Bulmaca Kutusu');
+    put('value', m[1] === 'katla' ? String(v) : Math.floor(v / 60) + ':' + String(v % 60).padStart(2, '0'));
+    document.getElementById('target').hidden = false;
+    var open = document.getElementById('open');
+    open.href = 'bulmacakutusu://meydan?k=' + code + (by ? '&n=' + encodeURIComponent(by) : '');
+    open.hidden = false;
+  }
+</script>
+</body>
+</html>

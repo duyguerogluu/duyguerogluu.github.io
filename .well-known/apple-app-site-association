@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["B7KCSWUHZB.com.duygueroglu.parsel"],
+        "components": [{ "/": "/meydan/*" }, { "/": "/meydan" }]
+      }
+    ]
+  }
+}
